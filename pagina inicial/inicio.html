@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoByte - Reciclagem de Eletrônicos</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="icon" type="image/png" href="ico/ico.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="inicio.css">
+</head>
+<body class="bg-eco-bg text-gray-800">
+
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur shadow-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="img/logoo.png" alt="Logo EcoByte" class="h-14 w-auto">
+                <span class="text-2xl font-bold text-eco-dark tracking-tight">EcoByte</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-medium text-gray-600">
+                <a href="#home" class="hover:text-eco-dark transition-colors">Home</a>
+                <a href="#servicos" class="hover:text-eco-dark transition-colors">Serviços</a>
+                <a href="#reciclamos" class="hover:text-eco-dark transition-colors">O que Reciclamos</a>
+                <a href="#pontos" class="hover:text-eco-dark transition-colors">Pontos de Coleta</a>
+                <a href="loja.html" class="hover:text-eco-dark transition-colors">Loja</a>
+                <a href="portfolio.html" class="hover:text-eco-dark transition-colors">Portfólio</a>
+                
+                <a href="perfil.html" class="text-eco-dark hover:text-eco-blue font-semibold transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-user-gear"></i> Meu Perfil
+                </a>
+                
+                <button onclick="abrirLogin()" class="bg-eco-dark text-white px-5 py-2 rounded-full hover:bg-eco-blue transition-colors shadow-lg">
+                    Entrar / Cadastrar
+                </button>
+            </nav>
+
+            <button id="menu-btn" class="md:hidden text-2xl text-eco-dark focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center gap-8 text-xl font-bold text-eco-dark md:hidden shadow-2xl hidden">
+            <button id="close-menu" class="absolute top-6 right-6 text-3xl text-eco-dark focus:outline-none">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            <a href="#home" class="mobile-link">Home</a>
+            <a href="#servicos" class="mobile-link">Serviços</a>
+            <a href="#reciclamos" class="mobile-link">O que Reciclamos</a>
+            <a href="#pontos" class="mobile-link">Pontos</a>
+            <a href="perfil.html" class="mobile-link text-eco-blue flex items-center gap-2">
+                <i class="fa-solid fa-user-gear"></i> Meu Perfil
+            </a>
+            <button onclick="abrirLogin(); document.getElementById('close-menu').click();" class="mobile-link text-eco-dark flex items-center gap-2 focus:outline-none">
+                <i class="fa-solid fa-right-to-bracket"></i> Entrar / Cadastrar
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="relative h-screen flex items-center justify-center bg-eco-dark text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-30">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Recycling Background" class="w-full h-full object-cover">
+            </div>
+            <div class="relative z-10 container mx-auto px-4 text-center">
+                <span class="inline-block bg-eco-light/20 text-eco-light px-4 py-1 rounded-full text-sm font-semibold mb-4 border border-eco-light/30">
+                    Tecnologia & Sustentabilidade
+                </span>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                    Descarte consciente de <br> <span class="text-eco-light">Lixo Eletrônico</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto mb-10">
+                    Transforme equipamentos antigos em resources para o futuro. A EcoByte garante reciclagem certificada e destruição segura de dados.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contato" class="bg-eco-light text-eco-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:scale-105 transition-all shadow-lg">
+                        Solicitar Cotação
+                    </a>
+                    <a href="#pontos" class="border border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-eco-dark transition-all">
+                        Encontrar Pontos
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 bg-white -mt-10 relative z-20 container mx-auto px-4 rounded-xl shadow-xl max-w-5xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="bg-white p-8 rounded-xl border-t-4 border-eco-dark text-center">
+                    <i class="fa-solid fa-mobile-screen text-4xl text-eco-blue mb-4"></i>
+                    <h3 class="text-4xl font-bold text-eco-dark">50.000+</h3>
+                    <p class="text-gray-600 font-medium">Peças Recebidas</p>
+                </article>
+                <article class="bg-white p-8 rounded-xl border-t-4 border-eco-light text-center">
+                    <i class="fa-solid fa-smog text-4xl text-eco-blue mb-4"></i>
+                    <h3 class="text-4xl font-bold text-eco-dark">98%</h3>
+                    <p class="text-gray-600 font-medium">Material Reciclado</p>
+                </article>
+                <article class="bg-white p-8 rounded-xl border-t-4 border-eco-blue text-center">
+                    <i class="fa-solid fa-hand-holding-heart text-4xl text-eco-blue mb-4"></i>
+                    <h3 class="text-4xl font-bold text-eco-dark">100%</h3>
+                    <p class="text-gray-600 font-medium">Segurança em Dados</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="servicos" class="py-20 bg-eco-bg">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-eco-dark mb-4">Nosso Processo</h2>
+                    <p class="text-gray-600 max-w-xl mx-auto">Rigoroso para garantir que cada componente tenha o destino correto.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <article class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="w-14 h-14 bg-eco-light/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-eco-light transition-colors">
+                            <i class="fa-solid fa-truck-fast text-2xl text-eco-dark"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-eco-dark mb-2">1. Coleta</h3>
+                        <p class="text-gray-600 text-sm">Busca especializada para empresas ou entrega voluntária em nossos pontos.</p>
+                    </article>
+                    <article class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="w-14 h-14 bg-eco-light/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-eco-light transition-colors">
+                            <i class="fa-solid fa-clipboard-list text-2xl text-eco-dark"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-eco-dark mb-2">2. Triagem</h3>
+                        <p class="text-gray-600 text-sm">Identificação e separação técnica por tipo de equipamento e material.</p>
+                    </article>
+                    <article class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="w-14 h-14 bg-eco-light/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-eco-light transition-colors">
+                            <i class="fa-solid fa-recycle text-2xl text-eco-dark"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-eco-dark mb-2">3. Reciclagem</h3>
+                        <p class="text-gray-600 text-sm">Desmontagem e envio para parceiros certificados para reaproveitamento.</p>
+                    </article>
+                    <article class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="w-14 h-14 bg-eco-light/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-eco-light transition-colors">
+                            <i class="fa-solid fa-shield-halved text-2xl text-eco-dark"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-eco-dark mb-2">4. Destruição de Dados</h3>
+                        <p class="text-gray-600 text-sm">Wipe certificada de dados (standard DoD) para total sigilo de empresas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="reciclamos" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-eco-dark mb-4">O que Aceitamos</h2>
+                    <p class="text-gray-600 max-w-xl mx-auto">Veja os principais componentes e dispositivos eletrônicos que coletamos.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center max-w-4xl mx-auto">
+                    <div class="p-6 bg-eco-bg rounded-xl shadow-sm">
+                        <i class="fa-solid fa-laptop text-4xl text-eco-blue mb-3"></i>
+                        <p class="font-semibold text-eco-dark">Notebooks & PCs</p>
+                    </div>
+                    <div class="p-6 bg-eco-bg rounded-xl shadow-sm">
+                        <i class="fa-solid fa-mobile-button text-4xl text-eco-blue mb-3"></i>
+                        <p class="font-semibold text-eco-dark">Celulares & Tablets</p>
+                    </div>
+                    <div class="p-6 bg-eco-bg rounded-xl shadow-sm">
+                        <i class="fa-solid fa-microchip text-4xl text-eco-blue mb-3"></i>
+                        <p class="font-semibold text-eco-dark">Placas & Circuitos</p>
+                    </div>
+                    <div class="p-6 bg-eco-bg rounded-xl shadow-sm">
+                        <i class="fa-solid fa-battery-quarter text-4xl text-eco-blue mb-3"></i>
+                        <p class="font-semibold text-eco-dark">Baterias & Pilhas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pontos" class="py-24 bg-eco-light/10 border-t border-b border-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-eco-dark mb-4">Pontos de Coleta</h2>
+                    <p class="text-lg text-gray-600">Busque por cidades para encontrar nossos postos de reciclagem voluntária.</p>
+                </div>
+
+                <div class="max-w-xl mx-auto mb-12 flex gap-3">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-gray-400"></i>
+                        <input type="text" id="inputBusca" placeholder="Digite Contagem ou Belo Horizonte..." 
+                               class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-eco-dark bg-white shadow-sm">
+                    </div>
+                    <button id="btnBuscar" class="bg-eco-dark text-white px-6 py-3 rounded-xl font-semibold hover:bg-eco-blue transition-colors">
+                        Buscar
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-start">
+                    <div id="listaPontos" class="lg:col-span-1 grid grid-cols-1 gap-6 max-h-[450px] overflow-y-auto pr-2"></div>
+                    <div class="lg:col-span-2 bg-white p-4 rounded-2xl shadow-lg border border-gray-100 sticky top-24">
+                        <div id="map" class="rounded-xl overflow-hidden z-10"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-2xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-eco-dark mb-4">Solicite uma Cotação de Descarte</h2>
+                    <p class="text-gray-600">Ideal para grandes volumes e destinação corporativa.</p>
+                </div>
+                <form id="cotacaoForm" class="space-y-6 bg-eco-bg p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div>
+                        <label for="cotacao-nome" class="block text-sm font-semibold text-gray-700 mb-2">Nome Completo / Empresa</label>
+                        <input type="text" id="cotacao-nome" required class="w-full p-3 border border-gray-200 rounded-xl outline-none focus:border-eco-dark bg-white">
+                    </div>
+                    <div>
+                        <label for="cotacao-email" class="block text-sm font-semibold text-gray-700 mb-2">E-mail</label>
+                        <input type="email" id="cotacao-email" required class="w-full p-3 border border-gray-200 rounded-xl outline-none focus:border-eco-dark bg-white">
+                    </div>
+                    <div>
+                        <label for="cotacao-descricao" class="block text-sm font-semibold text-gray-700 mb-2">Descrição dos Eletrônicos</label>
+                        <textarea id="cotacao-descricao" rows="4" required class="w-full p-3 border border-gray-200 rounded-xl outline-none focus:border-eco-dark bg-white"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-eco-dark text-white py-3.5 rounded-xl font-bold hover:bg-eco-blue transition-colors shadow-md">
+                        Enviar Solicitação
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="modalLogin" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 hidden" aria-hidden="true">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border border-gray-100 relative">
+            
+            <button onclick="fecharLogin()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl focus:outline-none">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="bg-eco-dark text-white p-3 rounded-full inline-block mb-2">
+                    <i class="fa-solid fa-leaf text-xl"></i>
+                </div>
+                <h2 id="form-title" class="text-2xl font-bold text-eco-dark">Entrar na sua Conta</h2>
+                <p id="form-subtitle" class="text-gray-500 text-xs mt-1">Acesse para gerenciar suas coletas</p>
+            </div>
+
+            <form id="authForm" class="space-y-4">
+                <div id="campo-nome" class="hidden">
+                    <label for="auth-nome" class="block text-xs font-semibold text-gray-700 mb-1">Nome Completo</label>
+                    <input type="text" id="auth-nome" class="w-full p-2.5 border border-gray-200 rounded-xl outline-none focus:border-eco-dark bg-gray-50 text-sm">
+                </div>
+                <div>
+                    <label for="auth-email" class="block text-xs font-semibold text-gray-700 mb-1">E-mail</label>
+                    <input type="email" id="auth-email" required class="w-full p-2.5 border border-gray-200 rounded-xl outline-none focus:border-eco-dark bg-gray-50 text-sm">
+                </div>
+                <div>
+                    <label for="auth-senha" class="block text-xs font-semibold text-gray-700 mb-1">Senha</label>
+                    <input type="password" id="auth-senha" required class="w-full p-2.5 border border-gray-200 rounded-xl outline-none focus:border-eco-dark bg-gray-50 text-sm">
+                </div>
+                <button type="submit" id="btn-submit" class="w-full bg-eco-dark text-white py-2.5 rounded-xl font-bold hover:bg-eco-blue transition-colors text-sm shadow-md">
+                    Entrar
+                </button>
+            </form>
+
+            <div class="text-center mt-4 text-xs">
+                <p id="alternar-texto" class="text-gray-600">
+                    Não tem uma conta? 
+                    <button id="btn-alternar" type="button" onclick="alternarModoIndex()" class="text-eco-dark font-bold hover:underline focus:outline-none">Cadastre-se</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-eco-dark text-white/80 py-12 border-t border-white/10">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold text-white mb-2">EcoByte © 2026</p>
+            <p class="text-sm">Trabalho Técnico de Conclusão - Curso Técnico SENAC</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="inicio.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoByte Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="loja.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-recycle"></i></div>
+                <span>EcoByte</span> Store
+            </a>
+            <nav class="nav-links" aria-label="Navegação principal">
+                <a href="inicio.html">Início</a>
+                <a href="portfolio.html">Portfólio</a>
+            </nav>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Buscar produtos..." oninput="filterProducts(this.value)">
+            </div>
+            <button class="cart-button" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i> Carrinho
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>  
+        <section class="hero">
+            <h1>Reciclagem <span>Tecnológica</span></h1>
+            <p>Compre peças recicladas e testadas com garantia</p>
+            <span class="hero-badge"><i class="fas fa-check-circle"></i> Peça Reciclada e Testada</span>
+        </section>
+
+        <section class="container" aria-labelledby="section-title">
+            <h2 id="section-title" class="section-title"><i class="fas fa-microchip"></i> Peças Disponíveis</h2>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+    </main>
+
+    <aside class="cart-modal" id="cartModal" aria-label="Carrinho de compras">
+        <div class="cart-sidebar">
+            <header class="cart-header">
+                <h3 class="cart-title"><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+                <button class="cart-close" onclick="closeCart()">✕</button>
+            </header>
+            <div class="cart-body" id="cartItems">
+                </div>
+            <footer class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Total</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                <div class="cart-buttons">
+                    <button class="btn-clear" onclick="clearCart()">Limpar</button>
+                    <button class="btn-finish" onclick="finishPurchase()">Finalizar Compra</button>
+                </div>
+            </footer>
+        </div>
+    </aside>
+
+    <aside class="cart-modal" id="checkoutModal" aria-label="Finalização do pedido">
+        <div class="cart-sidebar" style="max-width: 550px; right: -550px;">
+            <header class="cart-header">
+                <h3 class="cart-title"><i class="fas fa-credit-card"></i> Finalizar Pedido</h3>
+                <button class="cart-close" onclick="closeCheckout()">✕</button>
+            </header>
+            
+            <div class="cart-body">
+                <form id="checkoutForm" onsubmit="processForm(event)">
+                    <h4 style="margin-bottom: 1rem; color: var(--secondary);">1. Dados de Entrega</h4>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem;">
+                        <input type="text" placeholder="Nome Completo" required style="width: 100%; padding: 10px; border: 1px solid var(--gray-light); border-radius: 8px;">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" placeholder="CEP (00000-000)" required style="flex: 1; padding: 10px; border: 1px solid var(--gray-light); border-radius: 8px;">
+                            <input type="text" placeholder="Número" required style="width: 80px; padding: 10px; border: 1px solid var(--gray-light); border-radius: 8px;">
+                        </div>
+                        <input type="text" placeholder="Endereço (Rua, Avenida...)" required style="width: 100%; padding: 10px; border: 1px solid var(--gray-light); border-radius: 8px;">
+                    </div>
+
+                    <h4 style="margin-bottom: 1rem; color: var(--secondary);">2. Forma de Pagamento</h4>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem;">
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--gray-light); border-radius: 8px; cursor: pointer;">
+                            <input type="radio" name="payment" value="pix" checked onchange="toggleCardFields(false)">
+                            <i class="fab fa-pix" style="color: #32bcad;"></i> Pix (Aprovação imediata)
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--gray-light); border-radius: 8px; cursor: pointer;">
+                            <input type="radio" name="payment" value="card" onchange="toggleCardFields(true)">
+                            <i class="fas fa-credit-card" style="color: var(--primary);"></i> Cartão de Crédito
+                        </label>
+                    </div>
+
+                    <div id="cardFields" style="display: none; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; background: #f3f4f6; padding: 15px; border-radius: 8px;">
+                        <input type="text" placeholder="Número do Cartão" style="width: 100%; padding: 10px; border: 1px solid var(--gray-light); border-radius: 8px;">
+                        <input type="text" placeholder="Nome impresso no cartão" style="width: 100%; padding: 10px; border: 1px solid var(--gray-light); border-radius: 8px;">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" placeholder="Validade (MM/AA)" style="flex: 1; padding: 10px; border: 1px solid var(--gray-light); border-radius: 8px;">
+                            <input type="text" placeholder="CVV" style="width: 90px; padding: 10px; border: 1px solid var(--gray-light); border-radius: 8px;">
+                        </div>
+                    </div>
+
+                    <div style="background: #ecfdf5; padding: 15px; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; color: var(--primary-dark);">
+                            <span>Total a Pagar:</span>
+                            <span id="checkoutTotalText">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-finish" style="width: 100%;">Confirmar e Pagar</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 EcoByte Reciclagem Inteligente. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="loja.js"></script>
+</body>
+</html>

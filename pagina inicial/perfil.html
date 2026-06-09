@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoByte - Perfil do Usuário</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="ico/ico.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="perfil.css">
+</head>
+<body class="bg-eco-bg text-gray-800 flex flex-col min-h-screen">
+
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur shadow-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="inicio.html" class="flex items-center gap-3 group">
+                <img src="img/logoo.png" alt="Logo EcoByte" class="h-14 w-auto">
+                <span class="text-2xl font-bold text-eco-dark tracking-tight">EcoByte</span>
+            </a>
+            
+            <nav class="flex items-center gap-6 font-medium text-gray-600">
+                <a href="inicio.html" class="hover:text-eco-dark transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Início</span>
+                </a>
+                <button id="btn-logout" class="text-red-600 hover:text-red-800 font-semibold transition-colors flex items-center gap-2 focus:outline-none">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span>Sair</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 pt-32 pb-16 max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <aside class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center text-center h-fit">
+                <div class="relative group">
+                    <img id="avatar-preview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Foto de Perfil" class="w-32 h-32 rounded-full object-cover border-4 border-eco-light/40 shadow-md">
+                    
+                    <label for="upload-foto" class="absolute bottom-0 right-0 bg-eco-dark text-white p-2.5 rounded-full shadow-lg cursor-pointer hover:bg-eco-blue transition group-hover:scale-110">
+                        <i class="fa-solid fa-camera text-sm"></i>
+                        <input type="file" id="upload-foto" accept="image/*" class="hidden">
+                    </label>
+                </div>
+
+                <h2 id="user-display-name" class="text-xl font-bold text-eco-dark mt-4">Nome de Usuário</h2>
+                <p id="user-display-email" class="text-sm text-gray-500 mb-6">usuario@email.com</p>
+
+                <div class="w-full pt-4 border-t border-gray-100 space-y-2">
+                    <button id="btn-trocar-conta" class="w-full bg-eco-light/20 text-eco-dark py-2.5 rounded-xl font-semibold hover:bg-eco-light/40 transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-user-arrows-rotate"></i> Alternar Conta
+                    </button>
+                </div>
+            </aside>
+
+            <section class="md:col-span-2 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 space-y-8">
+                
+                <article>
+                    <div class="border-b border-gray-100 pb-4 mb-6">
+                        <h3 class="text-lg font-bold text-eco-dark flex items-center gap-2">
+                            <i class="fa-solid fa-user-gear text-eco-blue"></i> Dados do Perfil
+                        </h3>
+                        <p class="text-xs text-gray-500">Atualize seu nome público e informações da conta.</p>
+                    </div>
+
+                    <form id="form-perfil" class="space-y-4">
+                        <div>
+                            <label for="input-username" class="block text-xs font-semibold text-gray-700 mb-1">Nome de Usuário / Empresa</label>
+                            <input type="text" id="input-username" required class="w-full p-3 border border-gray-200 rounded-xl outline-none focus:border-eco-dark bg-gray-50 text-sm" value="Nome de Usuário">
+                        </div>
+                        <div>
+                            <label for="input-email" class="block text-xs font-semibold text-gray-700 mb-1">E-mail Cadastrado (Não alterável)</label>
+                            <input type="email" id="input-email" disabled class="w-full p-3 border border-gray-200 rounded-xl outline-none bg-gray-100 text-gray-400 text-sm cursor-not-allowed" value="usuario@email.com">
+                        </div>
+                        <div class="flex justify-end pt-2">
+                            <button type="submit" class="bg-eco-dark text-white px-6 py-2.5 rounded-xl font-bold hover:bg-eco-blue transition shadow-sm text-sm">
+                                Salvar Alterações
+                            </button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="bg-eco-bg p-4 rounded-xl border border-gray-100 flex gap-4 items-start">
+                    <div class="text-eco-blue text-xl pt-0.5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-eco-dark">Segurança e Dados</h4>
+                        <p class="text-xs text-gray-600 mt-0.5 leading-relaxed">Seus dados corporativos e históricos de descarte eletrônico estão protegidos sob criptografia padrão e em total conformidade com a LGPD.</p>
+                    </div>
+                </article>
+
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-eco-dark text-white/80 py-8 border-t border-white/10 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm font-semibold text-white mb-1">EcoByte © 2026</p>
+            <p class="text-xs text-gray-400">Painel do Usuário Certificado - SENAC</p>
+        </div>
+    </footer>
+
+    <script src="perfil.js"></script>
+</body>
+</html>

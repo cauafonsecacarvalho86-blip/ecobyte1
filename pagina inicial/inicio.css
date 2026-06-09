@@ -1,0 +1,13 @@
+/* Importação de Fontes do Google */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;600;700&display=swap');
+
+/* Configurações Globais Adicionais do seu antigo arquivo style.css podem vir aqui */
+#map {
+    height: 450px;
+    width: 100%;
+}
+
+/* Folha de estilos base opcional */
+html {
+    scroll-behavior: smooth;
+}
